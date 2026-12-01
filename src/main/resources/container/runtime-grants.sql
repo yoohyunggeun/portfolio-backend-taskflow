@@ -29,3 +29,5 @@ GRANT UPDATE(response_json,response_status,etag) ON tm_sandbox.task_restore_requ
 GRANT UPDATE(role) ON tm_sandbox.project_member TO 'tm_runtime'@'%';
 GRANT UPDATE(title,description,assignee_id,status,due_date,archived_at,version,updated_at) ON tm_sandbox.task TO 'tm_runtime'@'%';
 GRANT UPDATE(token_hash) ON tm_sandbox.app_session TO 'tm_runtime'@'%';
+
+GRANT SELECT,INSERT,UPDATE ON tm_sandbox.demo_bootstrap TO 'tm_demo'@'%';
