@@ -29,6 +29,7 @@
 !src/main/java/dev/portfolio/tasks/ProductionMigration.java
 !src/main/java/dev/portfolio/tasks/RuntimeConfig.java
 !src/main/java/dev/portfolio/tasks/SandboxBootstrap.java
+!src/main/java/dev/portfolio/tasks/SchemaReadiness.java
 !src/main/java/dev/portfolio/tasks/TaskService.java
 !src/main/resources/application.properties
 !src/main/resources/container/runtime-grants.sql

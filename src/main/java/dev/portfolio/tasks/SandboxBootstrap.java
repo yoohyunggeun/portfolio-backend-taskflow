@@ -16,7 +16,7 @@ final class SandboxBootstrap {
         String noSchema=url.replace("/tm_sandbox?","/?");
         try(Connection c=DriverManager.getConnection(noSchema,"root","")){c.createStatement().execute("CREATE DATABASE tm_sandbox CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_as_cs");}
         // New local datadir only. Separate explicit migration stage, never application startup.
-        Flyway.configure().dataSource(url,"root","").locations("classpath:db/migration").load().migrate();
+        Flyway.configure().dataSource(url,"root","").locations("classpath:db/migration").target("004").load().migrate();
         Map<String,Object> sessions=new LinkedHashMap<>();
         try(Connection c=DriverManager.getConnection(url,"root","")){
             c.setAutoCommit(false);

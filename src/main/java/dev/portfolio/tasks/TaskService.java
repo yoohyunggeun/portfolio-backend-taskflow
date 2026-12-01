@@ -96,7 +96,7 @@ class TaskService {
         boolean more=rows.size()>limit;var items=rows.subList(0,Math.min(rows.size(),limit));if(!events)items.forEach(r->restoreView(a,p,r));Map<String,Object> result=new LinkedHashMap<>();result.put("items",items);result.put("nextCursor",more?cursor(context,items.getLast(),time):null);return result;
     }
     boolean ready(){try{return txReadReady();}catch(Exception e){return false;}}
-    boolean txReadReady(){return Boolean.TRUE.equals(db.query("SELECT 1, (SELECT COUNT(*) FROM flyway_schema_history WHERE success=1 AND version IN('001','002','003','004')) n, (SELECT COUNT(*) FROM flyway_schema_history WHERE version IS NOT NULL) total",rs->rs.next()&&rs.getInt(1)==1&&rs.getInt(2)==4&&rs.getInt(3)==4));}
+    boolean txReadReady(){return SchemaReadiness.ready(db);}
 
     String writeRole(Actor a,String p){uuid(p);var rows=db.queryForList("SELECT role FROM project_member WHERE project_id=? AND user_id=? FOR UPDATE",p,a.userId());if(rows.size()!=1)throw new Problem(404,"not_found");return rows.getFirst().get("role").toString();}
     Map<String,Object> deletionPreview(Actor a,String p,String id){if(!role(a,p).equals("ADMIN"))throw new Problem(403,"forbidden");var r=find(p,id,false);Map<String,Object> m=new LinkedHashMap<>();m.put("id",id);m.put("version",r.get("version"));m.put("canDelete",r.get("archivedAt")!=null);m.put("blockedReason",r.get("archivedAt")==null?"not_archived":null);m.put("deleteCounts",Map.of("tasks",1,"events",db.queryForObject("SELECT COUNT(*) FROM task_event WHERE project_id=? AND task_id=?",Long.class,p,id)));m.put("retainedMovementCount",0);m.put("minimalReceiptRetained",true);return m;}
