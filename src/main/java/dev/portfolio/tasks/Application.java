@@ -6,10 +6,10 @@ import org.springframework.boot.autoconfigure.SpringBootApplication;
 @SpringBootApplication
 public class Application {
     public static void main(String[] args) throws Exception {
-        Guard.check();
+        Guard.check();if(RuntimeConfig.container()){try{if(args.length==1&&args[0].equals("--container-init")){ContainerFixture.initialize();return;}if(args.length!=0)throw new IllegalArgumentException("container_arguments_not_allowed");ContainerFixture.verify();}catch(Exception failure){throw RuntimeConfig.fail();}}
         if(args.length==1 && args[0].equals("--bootstrap")) { SandboxBootstrap.run(); return; }
         if(args.length==1 && args[0].equals("--migrate")) { org.flywaydb.core.Flyway.configure().dataSource(Guard.env("TM_DB_URL"),"root",Guard.env("TM_ROOT_PASSWORD")).locations("classpath:db/migration").load().migrate();return; }
         if(args.length!=0)throw new IllegalArgumentException("sandbox_arguments_not_allowed");
-        SpringApplication.run(Application.class,args);
+        RuntimeConfig.launch(Application.class,args);
     }
 }
